@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>RaidPilot</title>
+  <style>
+    :root{
+      --bg:#0f172a; --panel:#111827; --muted:#94a3b8; --accent:#8b5cf6;
+      --ok:#10b981; --warn:#f59e0b; --danger:#ef4444; --text:#e5e7eb;
+      --border:#2a3344; --popup-w: 360px; /* tweak width here */
+    }
+    html, body { width: var(--popup-w); min-width: var(--popup-w); }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 13px/1.45 ui-sans-serif, system-ui; background:var(--bg); color:var(--text); }
+    .wrap { padding: 12px; }
+    .card { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+    .title { font-weight: 800; letter-spacing: .2px; }
+    .subtle { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0; }
+    .stack { display:flex; flex-direction: column; gap:8px; margin-top: 8px; }
+
+    /* Status bar */
+    .status { display:flex; gap:10px; align-items:center; background: #0d1527; border:1px solid var(--border); border-radius:10px; padding:10px; }
+    .dot { font-size: 16px; line-height: 1; }
+    .pill { font-weight: 800; padding:4px 8px; border-radius:8px; border:1px solid var(--border); }
+    .pill.ok { background: rgba(16,185,129,.12); color: var(--ok); }
+    .pill.off{ background: rgba(148,163,184,.12); color: var(--muted); }
+    .pill.test{ background: rgba(139,92,246,.12); color: var(--accent); }
+
+    /* Buttons: rectangular, full width */
+    .btn { width:100%; display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px; border-radius:10px; border:1px solid #374151; background:linear-gradient(180deg,#1f2937,#111827);
+      color:var(--text); font-weight:700; cursor:pointer; transition: transform .08s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { background:#1f2937; border-color:#4b5563; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { border-color:#2b4cff; }
+    .btn.ok { border-color:#10b981; }
+    .btn.warn { border-color:#f59e0b; }
+    .btn.danger { border-color:#ef4444; }
+    .btn.ghost { background:transparent; border-color: var(--border); }
+
+    hr { border:0; border-top:1px solid var(--border); margin:10px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <div class="title">RaidPilot</div>
+        <div class="subtle">Quick Control</div>
+      </div>
+
+      <!-- Status strip -->
+      <div class="status">
+        <div class="dot" id="stateDot">●</div>
+        <div style="flex:1">
+          <div class="subtle">You</div>
+          <div id="you" class="mono">—</div>
+        </div>
+        <div id="livePill" class="pill off">OFFLINE</div>
+        <div id="testPill" class="pill off">OFF</div>
+      </div>
+
+      <!-- Actions (stacked, full-width) -->
+      <div class="stack">
+        <button id="refreshBtn" class="btn primary">Refresh Status</button>
+        <button id="toggleTest" class="btn ok">Test Mode: OFF</button>
+        <button id="toggleLogs" class="btn">Logs: OFF</button>
+        <button id="cancelRaidBtn" class="btn danger">Cancel Raid</button>
+        <hr />
+        <button id="openOptions" class="btn ghost">Open Settings</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

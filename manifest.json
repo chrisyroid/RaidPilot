@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "RaidPilot \u2014 One-Tap Twitch Raids",
+  "short_name": "RaidPilot",
+  "version": "1.2.0",
+  "description": "RaidPilot adds a one-tap Raid button on Twitch, a live status badge, Test Mode, and a sleek options panel\u2014powered by the Twitch API.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://api.twitch.tv/*",
+    "https://id.twitch.tv/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.twitch.tv/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "RaidPilot",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "toggle-test-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Toggle Test Mode"
+    },
+    "refresh-status": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Refresh live status"
+    }
+  }
+}
